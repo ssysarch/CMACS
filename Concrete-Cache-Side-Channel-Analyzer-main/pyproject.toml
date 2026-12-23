@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ccsca"
+version = "0.1.0"
+description = "Concrete Cache Side-Channel Analyzer"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "networkx>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.5",
+]
+
+[project.scripts]
+ccsca = "ccsca:main"
+
+[tool.setuptools]
+py-modules = [
+  "analyzer",
+  "arguments",
+  "assembly",
+  "assemblyTranslate",
+  "ccsca",
+  "common",
+  "extractor",
+  "instance",
+  "matrix",
+  "post",
+  "selector",
+  "storage",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"

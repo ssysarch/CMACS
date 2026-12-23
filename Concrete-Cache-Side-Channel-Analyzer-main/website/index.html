@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CMACS | Concrete Microarchitecture-Aware Cache Side-Channel Analysis</title>
+    <meta
+      name="description"
+      content="Artifact page for CMACS, a concrete microarchitecture-aware framework for cache side-channel analysis with gem5."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="CMACS home">
+          <span class="brand-mark">C</span>
+          <span>CMACS</span>
+        </a>
+        <div class="nav-links">
+          <a href="#paper">Paper</a>
+          <a href="#artifact">Artifact</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#usage">Usage</a>
+          <a href="#examples">Examples</a>
+          <a href="#outputs">Outputs</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Conference Artifact</p>
+          <h1>Concrete Microarchitecture-Aware Cache Side-Channel Analysis</h1>
+          <p class="lead">
+            CMACS analyzes executable binaries with concrete inputs and a modified
+            gem5 cache model, producing path and data-divergence reports that expose
+            microarchitecture-dependent leakage behavior.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="2026_CMACS_ICCAD.pdf">Read paper</a>
+            <a class="button" href="../README.md">View code README</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="CMACS analysis pipeline">
+          <div class="pipeline-card">
+            <div class="pipeline-node">Binary</div>
+            <div class="pipeline-arrow"></div>
+            <div class="pipeline-node">Inputs</div>
+            <div class="pipeline-arrow"></div>
+            <div class="pipeline-node accent">gem5</div>
+            <div class="pipeline-arrow"></div>
+            <div class="pipeline-node">Cache Logs</div>
+            <div class="pipeline-arrow"></div>
+            <div class="pipeline-node final">Reports</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-band" aria-label="Project highlights">
+        <div class="summary-item">
+          <span class="summary-value">Binary</span>
+          <span class="summary-label">level analysis</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-value">gem5</span>
+          <span class="summary-label">microarchitecture model</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-value">L1/L2</span>
+          <span class="summary-label">cache trace reports</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-value">OpenSSL</span>
+          <span class="summary-label">evaluation workflow</span>
+        </div>
+      </section>
+
+      <section id="paper" class="section two-column">
+        <div>
+          <p class="eyebrow">Paper</p>
+          <h2>CMACS: Concrete Microarchitecture-Aware Cache Side-Channel Analysis Framework</h2>
+          <p>
+            The paper argues that cache leakage is inherently dependent on
+            microarchitectural details such as cache hierarchy, associativity,
+            replacement policy, and writeback behavior. CMACS bridges binary
+            analysis with detailed simulation so leakage reports reflect a
+            configurable hardware target rather than only an abstract cache model.
+          </p>
+          <ul class="clean-list">
+            <li>Identifies path leakage from secret-dependent control flow.</li>
+            <li>Identifies data leakage from secret-dependent memory accesses.</li>
+            <li>Uses modified gem5 logging to record cache events by hierarchy level.</li>
+            <li>Reports divergences across concrete inputs and cache configurations.</li>
+          </ul>
+        </div>
+        <aside class="paper-card">
+          <div class="paper-frame">
+            <object data="2026_CMACS_ICCAD.pdf" type="application/pdf">
+              <p><a href="2026_CMACS_ICCAD.pdf">Open the CMACS PDF</a></p>
+            </object>
+          </div>
+          <a class="button full" href="2026_CMACS_ICCAD.pdf">Open PDF</a>
+        </aside>
+      </section>
+
+      <section id="artifact" class="section">
+        <p class="eyebrow">Artifact</p>
+        <h2>What the implementation provides</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Concrete execution</h3>
+            <p>
+              Generates concrete inputs or OpenSSL keys and runs each instance
+              independently through gem5, allowing parallel exploration.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Binary mapping</h3>
+            <p>
+              Disassembles the target, maps program counters to basic blocks, and
+              restricts analysis to selected functions.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Cache trace analysis</h3>
+            <p>
+              Merges instruction and cache traces by simulation tick, then hashes
+              memory-access behavior for each basic-block segment.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Artifact reports</h3>
+            <p>
+              Writes GEXF graphs, path manifests, JSON summaries, CSV divergence
+              tables, and grouped archives for publication workflows.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="workflow" class="section">
+        <p class="eyebrow">Workflow</p>
+        <h2>From binary to leakage report</h2>
+        <div class="workflow">
+          <div class="step">
+            <span>1</span>
+            <h3>Initialize</h3>
+            <p>Parse CLI configuration, disassemble the binary, and build basic-block mappings.</p>
+          </div>
+          <div class="step">
+            <span>2</span>
+            <h3>Execute</h3>
+            <p>Run concrete inputs through the modified gem5 model and capture cache logs.</p>
+          </div>
+          <div class="step">
+            <span>3</span>
+            <h3>Merge</h3>
+            <p>Align instruction and cache events by tick and group access hashes by basic block.</p>
+          </div>
+          <div class="step">
+            <span>4</span>
+            <h3>Report</h3>
+            <p>Summarize path divergence and cache data divergence for each cache level.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="usage" class="section split">
+        <div>
+          <p class="eyebrow">Usage</p>
+          <h2>Run the artifact</h2>
+          <p>
+            The unified CLI supports generic executable binaries and the OpenSSL
+            matrix used by the research workflow.
+          </p>
+        </div>
+        <div class="code-panel">
+          <div class="code-title">Generic binary</div>
+          <pre><code>python3 ccsca.py run \
+  --binary ./target \
+  --functions secret_func \
+  --duration 100 \
+  --threads 4</code></pre>
+
+          <div class="code-title">OpenSSL matrix</div>
+          <pre><code>python3 ccsca.py matrix cmacs-config \
+  --openssl-bin /path/to/openssl \
+  --gem5-bin ./ccsca-gem5/build/X86/gem5.fast \
+  --duration 100 \
+  --archive xztar</code></pre>
+        </div>
+      </section>
+
+      <section id="examples" class="section">
+        <p class="eyebrow">Examples</p>
+        <h2>Results & Report Formats</h2>
+        <p class="lead">
+          Here is an example of generating reports and the structure of the resulting analysis files.
+        </p>
+        <div class="cards" style="grid-template-columns: 1fr; margin-bottom: 24px;">
+          <article class="code-panel">
+            <div class="code-title">Generating Reports</div>
+            <pre><code>python3 ccsca.py post data/run-12345
+# wrote data/run-12345/run-12345-summary.json
+# wrote data/run-12345/run-12345-cache-divergences.csv</code></pre>
+          </article>
+        </div>
+        <div class="examples-grid">
+          <article class="code-panel">
+            <div class="code-title">run-12345-summary.json</div>
+            <pre><code>{
+  "l1d": {
+    "paths_discovered": 2,
+    "basic_block_counts": [ 450, 452 ],
+    "path_divergences": [
+      {
+        "offset": 12,
+        "basic_blocks": [ 104, 108 ]
+      }
+    ],
+    "cache_divergences": {
+      "path_0": [
+        {
+          "offset": 45,
+          "basic_block": 210,
+          "distinct_hashes": 4
+        }
+      ]
+    }
+  }
+}</code></pre>
+          </article>
+          <article class="code-panel">
+            <div class="code-title">run-12345-cache-divergences.csv</div>
+            <pre><code>cache_level,path_index,offset,basic_block,distinct_hashes
+l1d,path_0,45,210,4
+l1i,path_0,88,312,2
+l2,path_1,102,405,3
+l2,path_1,156,410,2</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section id="outputs" class="section">
+        <p class="eyebrow">Outputs</p>
+        <h2>Generated artifacts</h2>
+        <div class="output-grid">
+          <div>
+            <h3>Run metadata</h3>
+            <p><code>arguments.json</code>, <code>assembly</code>, <code>basic_blocks.txt</code>, and generated inputs.</p>
+          </div>
+          <div>
+            <h3>Raw traces</h3>
+            <p>Per-instance gem5 directories, stdout/stderr captures, and cache-level CSV traces.</p>
+          </div>
+          <div>
+            <h3>Analysis graphs</h3>
+            <p><code>l1i</code>, <code>l1d</code>, and <code>l2</code> GEXF graphs with path manifests.</p>
+          </div>
+          <div>
+            <h3>Reports</h3>
+            <p>JSON summaries and CSV cache-divergence tables for sharing and downstream analysis.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        CMACS research artifact. This page is intentionally lightweight and can
+        be hosted from the repository as a static website.
+      </p>
+    </footer>
+  </body>
+</html>
